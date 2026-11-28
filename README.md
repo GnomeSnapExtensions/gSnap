@@ -17,6 +17,11 @@ This extensions is developed in freetime.  Developer got to eat, if you like it,
 ### Installation from source
 Follow the [Development](./DEVELOPING.md) docs.
 
+GNOME Shell 51 (including 51.1 on Fedora 45 Workstation) is included in the
+supported versions. On Fedora's Wayland session, log out and back in after
+installing from source, then enable gSnap with
+`gnome-extensions enable gSnap@micahosborne`.
+
 ### Debugging
 
 If you encounter buggy behavior, it may help to view the log messages gSnap
