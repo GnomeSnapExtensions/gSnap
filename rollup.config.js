@@ -12,6 +12,7 @@ const externalImports = [
     'resource:///org/gnome/shell/ui/main.js',
     'resource:///org/gnome/shell/ui/panelMenu.js',
     'resource:///org/gnome/shell/ui/popupMenu.js',
+    'resource:///org/gnome/shell/ui/dialog.js',
     'resource:///org/gnome/shell/ui/modalDialog.js',
     'gi://Meta',
     'gi://Shell',

@@ -28,4 +28,5 @@ cp -r $BASEDIR/dist/* "$HOME/.local/share/gnome-shell/extensions/gSnap@micahosbo
 
 echo "Installation complete."
 echo ""
-echo "If developing, use Alt + F2, r [ENTER] to restart the gnome-shell and pick up changes."
+echo "Log out and back in to load the extension (required on Wayland)."
+echo "Then enable it with: gnome-extensions enable gSnap@micahosborne"

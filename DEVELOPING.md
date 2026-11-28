@@ -20,6 +20,12 @@ git clone https://github.com/GnomeSnapExtensions/gSnap.git
    ```shell
    npm ci
    ```
+
+   On Fedora 45 Workstation, install the build tools first if needed:
+
+   ```shell
+   sudo dnf install nodejs npm glib2-devel zip
+   ```
    
 3. Build and install
    Then, you can run the installation script to install to 
@@ -29,9 +35,14 @@ git clone https://github.com/GnomeSnapExtensions/gSnap.git
    npm run install-extension
    ```
 
-4. Log out and log back in. (If you don't want to log out, you can restart gnome
-   shell, which keeps all your windows open. Type `Alt`+`F2`, then type `r` and
-   hit enter.)
+4. Log out and log back in, then enable the extension:
+
+   ```shell
+   gnome-extensions enable gSnap@micahosborne
+   ```
+
+   Fedora 45 Workstation uses Wayland. `Alt`+`F2`, `r` cannot restart GNOME
+   Shell on Wayland; logging out and back in is required to load updated code.
 
 
 The build process involves two steps:
@@ -47,7 +58,26 @@ Generally,
 1. Code
 2. Run `npm run gen-schemas` (if you modified [the schema](/src/schemas/org.gnome.shell.extensions.gsnap.gschema.xml))
 3. Run the `npm run install-extension` command to build and install the extension.
-4. If 2 succeeded, hit `Alt`+`F2`, type `r`, and hit enter.
+4. Log out and back in to load the updated extension on Wayland.
+
+### GNOME Shell 51 compatibility
+
+The metadata lists `"51"`, which covers 51.1 and other 51.x releases according to
+the [GNOME Shell version format](https://gjs.guide/extensions/overview/anatomy.html#shell-version).
+The [GNOME Shell 51 porting guide](https://gjs.guide/extensions/upgrading/gnome-shell-51.html)
+was checked against the extension: it uses a synchronous `disable()`, does not
+set the removed St `vertical` property, and does not pass animation arguments to
+popup menu `open()` or `close()`. Its actor event signals remain supported in 51.
+
+After installation on Fedora 45 / GNOME Shell 51.1, check:
+
+1. Enable gSnap and open its panel menu and preferences.
+2. Drag a window into a zone, switch layouts with shortcuts, and try the
+   configured modifier keys and window animations.
+3. Create, rename, split, resize, and save a layout.
+4. If multiple monitors are available, check previews and snapping on each.
+5. Disable and re-enable gSnap, then repeat snapping and inspect the Shell log
+   for errors using the command below.
 
 ### Dependency management
 Every dependency is handled by npm. To add a new "dev" dependency:
